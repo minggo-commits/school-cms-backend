@@ -1,0 +1,2 @@
+class DuplicateStudentException(Exception):
+    pass
