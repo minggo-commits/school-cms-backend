@@ -17,3 +17,14 @@ class StudentService:
             raise DuplicateStudentException()
 
         return self.repository.create(request)
+    
+    def login_student(self, request):
+        student = self.repository.find_by_nisn(request.nisn)
+
+        if not student:
+            raise Exception("Student not found")
+
+        if student.password != request.password:
+            raise Exception("Invalid password")
+
+        return student

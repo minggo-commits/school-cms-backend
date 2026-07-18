@@ -1,9 +1,16 @@
-from pydantic import BaseModel, EmailStr
-from datetime import datetime
-from typing import Optional
+from pydantic import BaseModel
 
-class StudentRegister (BaseModel):
-    username: str
+class StudentCreate(BaseModel):
+    user_id: int
     nisn: str
-    password: str
+    name: str
+    classroom: str
 
+class StudentResponse(BaseModel):
+    id: int
+    tenant_id: str
+    nisn: str
+    name: str
+    classroom: str
+    class Config:
+        from_attributes = True

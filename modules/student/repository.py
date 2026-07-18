@@ -1,28 +1,23 @@
-from .models import Student
+from sqlalchemy.orm import Session
+from .models import StudentProfile
 
 class StudentRepository:
-
-    def __init__(self, db):
+    def __init__(self, db: Session, tenant_id: str):
         self.db = db
+        self.tenant_id = tenant_id # Terkunci otomatis
 
-    def find_by_nisn(self, nisn):
+    def get_all(self):
+        return self.db.query(StudentProfile).filter(StudentProfile.tenant_id == self.tenant_id).all()
 
-        return (
-            self.db.query(Student)
-            .filter(Student.nisn == nisn)
-            .first()
+    def create(self, user_id: int, nisn: str, name: str, classroom: str):
+        db_student = StudentProfile(
+            tenant_id=self.tenant_id,
+            user_id=user_id,
+            nisn=nisn,
+            name=name,
+            classroom=classroom
         )
-
-    def create(self, request):
-
-        student = Student(
-            nisn=request.nisn,
-            username=request.username,
-            password=request.password
-        )
-
-        self.db.add(student)
+        self.db.add(db_student)
         self.db.commit()
-        self.db.refresh(student)
-
-        return student
+        self.db.refresh(db_student)
+        return db_student
