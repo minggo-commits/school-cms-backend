@@ -1,7 +1,6 @@
 from pydantic import BaseModel
 
 class StudentCreate(BaseModel):
-    user_id: int
     nisn: str
     name: str
     classroom: str

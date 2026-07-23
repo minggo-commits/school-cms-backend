@@ -17,4 +17,4 @@ def get_students(x_tenant_id: str = Header(...), db: Session = Depends(get_db), 
 @router.post("", response_model=StudentResponse, status_code=201)
 def create_profile(payload: StudentCreate, x_tenant_id: str = Header(...), db: Session = Depends(get_db), current_user = Depends(TenantRoleChecker(["admin"]))):
     repo = StudentRepository(db, tenant_id=x_tenant_id)
-    return repo.create(user_id=payload.user_id, nisn=payload.nisn, name=payload.name, classroom=payload.classroom)
+    return repo.create(nisn=payload.nisn, name=payload.name, classroom=payload.classroom)
