@@ -8,9 +8,6 @@ class StudentService:
 
     def create_student(self, request):
 
-        # Business Rule
-
-        # cek NISN
         student = self.repository.find_by_nisn(request.nisn)
 
         if student:
